@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Manoj Kumar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #d9262e;
+      --red-bright: #ef2d36;
+      --text: #f5f5f5;
+      --muted: #b4b4bd;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+      background-color: #000;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: #000;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fixed full-viewport scroll animation canvas */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle edge vignette for text legibility without any blur */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.68) 100%);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .sparkle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red-bright);
+      flex-shrink: 0;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 0 44px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .topbar-left span {
+      display: block;
+    }
+
+    .topbar-left .role {
+      color: var(--red-bright);
+      margin-bottom: 2px;
+    }
+
+    .topbar-left .subrole {
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: minmax(260px, 350px) 1fr minmax(190px, 240px);
+      align-items: end;
+      gap: 32px;
+      margin-top: auto;
+      padding-top: 18vh;
+    }
+
+    .hero-intro .script {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-intro h1 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(58px, 7.5vw, 92px);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hero-intro .tagline {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .hero-intro .bio {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(245, 245, 245, 0.88);
+      margin-bottom: 22px;
+    }
+
+    .worldwide {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Floating Apple Tahoe Liquid Glass Resume Button */
+    .liquid-resume-btn {
+      position: fixed;
+      right: clamp(18px, 3vw, 32px);
+      bottom: clamp(18px, 3vw, 32px);
+      z-index: 20;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 9999px;
+      border: 0;
+      background: transparent;
+      color: #f5f5f5;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.18), 0 10px 28px -6px rgb(0 0 0 / 0.35);
+      will-change: transform;
+    }
+
+    .liquid-resume-btn:focus-visible {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75), 0 10px 28px -6px rgb(0 0 0 / 0.35);
+    }
+
+    .liquid-resume-btn .lg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .liquid-resume-btn .lg-overlay {
+      inset: -2px;
+      border-radius: 0;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    .liquid-resume-btn .lg-veil {
+      background-color: rgb(8 8 10 / 0.16);
+    }
+
+    .liquid-resume-btn .lg-glow {
+      background-image: radial-gradient(
+        var(--lg-glow-size, 96px) circle at var(--lg-glow-x, 50%) var(--lg-glow-y, 50%),
+        color-mix(in srgb, rgb(255 255 255 / 0.28) calc(var(--lg-glow, 0) * 100%), transparent),
+        transparent 65%
+      );
+    }
+
+    .hero-center-spacer {
+      min-height: 1px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(245, 245, 245, 0.88);
+      padding-bottom: 8px;
+    }
+
+    .hero-note-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--red-bright);
+      min-width: 52px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    /* ================= SECTION COMMON ================= */
+    .section {
+      padding: clamp(56px, 8vw, 96px) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .view-all:hover {
+      color: var(--text);
+    }
+
+    /* ================= SELECTED PROJECTS ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: transparent;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-card:hover .project-thumb {
+      border-color: rgba(239, 45, 54, 0.75);
+      transform: translateY(-3px);
+    }
+
+    .thumb-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      font-weight: 600;
+    }
+
+    .thumb-dots {
+      display: flex;
+      gap: 5px;
+      color: var(--muted);
+    }
+
+    .thumb-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .thumb-headline {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .thumb-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 245, 0.82);
+      margin-top: 6px;
+    }
+
+    .thumb-stack {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 2px;
+    }
+
+    .project-meta-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .project-num {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 24px;
+      color: var(--red-bright);
+      line-height: 1;
+    }
+
+    .project-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .project-type {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .arrow-icon {
+      color: var(--muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .project-card:hover .arrow-icon {
+      color: var(--text);
+      transform: translateX(4px);
+    }
+
+    .project-impact {
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(245, 245, 245, 0.85);
+    }
+
+    .project-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .project-link {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: var(--text);
+    }
+
+    .project-link.live {
+      color: var(--red-bright);
+    }
+
+    .project-link.live:hover {
+      color: #fff;
+    }
+
+    .cert-link {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .cert-link:hover {
+      color: var(--red-bright);
+    }
+
+    /* ================= EDUCATION, PROCESS & QUOTE ================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+
+    .panel .section-title {
+      margin-bottom: 22px;
+      font-size: 18px;
+    }
+
+    .sub-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 14px;
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .edu-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-year {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red-bright);
+      white-space: nowrap;
+    }
+
+    .edu-school {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: transparent;
+      color: rgba(245, 245, 245, 0.92);
+    }
+
+    /* Work Process */
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 24px 36px 1fr;
+      align-items: start;
+      gap: 12px;
+      position: relative;
+    }
+
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 53px;
+      top: 38px;
+      bottom: -16px;
+      width: 1px;
+      background: rgba(217, 38, 46, 0.45);
+    }
+
+    .step-num {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 18px;
+      color: var(--red-bright);
+      padding-top: 7px;
+    }
+
+    .step-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 38, 46, 0.65);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: var(--red-bright);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(245, 245, 245, 0.8);
+    }
+
+    /* Quote Card */
+    .quote-card {
+      background: transparent;
+      border: 1px solid rgba(239, 45, 54, 0.45);
+      border-radius: 8px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 56px;
+      line-height: 0.7;
+      color: var(--red-bright);
+      margin-bottom: 12px;
+    }
+
+    .quote-text {
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 34px;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .quote-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 245, 0.88);
+      line-height: 1.5;
+    }
+
+    /* ================= FOOTER / CONTACT ================= */
+    .contact-section {
+      padding: clamp(64px, 9vw, 110px) 0 72px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(245, 245, 245, 0.85);
+      max-width: 360px;
+      margin-bottom: 26px;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      text-decoration: none;
+    }
+
+    .cta-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 45, 54, 0.65);
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-pill:hover .cta-circle {
+      background: var(--red-bright);
+      color: #fff;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      transition: color 0.2s ease;
+      word-break: break-word;
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-item:first-child {
+      padding-top: 0;
+    }
+
+    .contact-item:hover {
+      color: var(--red-bright);
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 38, 46, 0.55);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: var(--red-bright);
+      flex-shrink: 0;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-body {
+        grid-template-columns: 1fr;
+        padding-top: 32vh;
+        gap: 28px;
+      }
+
+      .hero-center-spacer {
+        display: none;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .hero-note {
+        grid-column: 1 / -1;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="role">AWS Cloud Engineer</span>
+          <span class="subrole">Cloud &amp; Automation</span>
+        </div>
+        <div class="topbar-right">
+          <span>Available for Opportunities</span>
+          <span class="sparkle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+            </svg>
+          </span>
+        </div>
+      </header>
+
+      <div class="hero-body">
+        <div class="hero-intro">
+          <p class="script">Hello, I'm</p>
+          <h1>Manoj<br>Kumar</h1>
+          <p class="tagline">Aspiring AWS<br>Cloud Engineer</p>
+          <p class="bio">
+            Currently working as an AWS Cloud Intern at SmartBridge, building hands-on cloud solutions with EC2, S3, IAM, VPC, Lambda, Linux, and Python automation. Next up, I'm learning Grafana and Prometheus to expand into cloud observability and monitoring.
+          </p>
+          <div class="worldwide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef2d36" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>Hyderabad, India</span>
+          </div>
+        </div>
+
+        <div class="hero-center-spacer" aria-hidden="true"></div>
+
+        <aside class="hero-stats">
+          <div class="hero-note">
+            <span class="hero-note-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#f5f5f5">
+                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+              </svg>
+            </span>
+            <span>Applying Python &amp; AWS automation to real infrastructure problems.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1+</span>
+            <span class="stat-label">Year<br>Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Projects<br>Completed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">8+</span>
+            <span class="stat-label">AWS<br>Services</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Selected Projects</h2>
+        <a href="https://github.com/Manojkumarpottabathini?tab=repositories" target="_blank" rel="noopener noreferrer" class="view-all">
+          <span>View All Projects</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <a href="https://github.com/Manojkumarpottabathini/readygrid" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+            <div class="project-thumb">
+              <div class="thumb-nav">
+                <span>AWS Cloud · Python</span>
+                <div class="thumb-dots"><span></span><span></span><span></span></div>
+              </div>
+              <div>
+                <div class="thumb-headline">ReadyGrid</div>
+                <div class="thumb-sub">Emergency Resource Readiness Platform on AWS</div>
+                <div class="thumb-stack">EC2 · DynamoDB · S3 · Lambda · SNS · IAM · VPC · Flask</div>
+              </div>
+            </div>
+          </a>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-num">01</span>
+              <div>
+                <div class="project-name">ReadyGrid</div>
+                <div class="project-type">AWS Cloud Readiness Platform</div>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Manojkumarpottabathini/readygrid" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+          <p class="project-impact">
+            Replaced paper emergency checklists across 4 user roles with automated readiness scoring, severity-based SLAs, and SNS alerts.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <a href="http://cars-in-serverless-ui-manoj.s3-website.ap-south-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+            <div class="project-thumb">
+              <div class="thumb-nav">
+                <span>Serverless · CI/CD</span>
+                <div class="thumb-dots"><span></span><span></span><span></span></div>
+              </div>
+              <div>
+                <div class="thumb-headline">CARs IN</div>
+                <div class="thumb-sub">Cloud Automation &amp; Infrastructure Project</div>
+                <div class="thumb-stack">React/Vite · S3 · GitHub Actions · Lambda · API Gateway · Gemini AI</div>
+              </div>
+            </div>
+          </a>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-num">02</span>
+              <div>
+                <div class="project-name">CARs IN</div>
+                <div class="project-type">Cloud-Native Auto Service &amp; CI/CD</div>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="http://cars-in-serverless-ui-manoj.s3-website.ap-south-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" class="project-link live">Live Demo ↗</a>
+              <a href="https://github.com/Manojkumarpottabathini/Cars.in" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+          <p class="project-impact">
+            Automated S3 static deployments via GitHub Actions CI/CD and built a 24/7 serverless API Gateway &amp; Lambda Gemini AI chatbot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION & SKILLS / WORK PROCESS / QUOTE -->
+    <section class="section" id="about">
+      <div class="bento-grid">
+        <div class="panel">
+          <h2 class="section-title">Experience, Education &amp; Skills</h2>
+
+          <div class="sub-label">Experience</div>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-row">
+                <span class="edu-degree">AWS Cloud Intern</span>
+                <span class="edu-year">Nov 2026 – Present</span>
+              </div>
+              <div class="edu-school">SmartBridge</div>
+            </div>
+          </div>
+
+          <div class="sub-label">Education</div>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-row">
+                <span class="edu-degree">B.Tech, Computer Science &amp; Engineering</span>
+                <span class="edu-year">2023 – 2026</span>
+              </div>
+              <div class="edu-school">TKR College of Engineering and Technology</div>
+            </div>
+          </div>
+
+          <div class="sub-label">Certifications</div>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-row">
+                <a href="https://drive.google.com/file/d/1W-JGEjAuSu03zotAiPQdiRFo44_U0rZ9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="edu-degree cert-link">Solution Architect Job Simulation ↗</a>
+                <span class="edu-year">AWS</span>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-row">
+                <span class="edu-degree">Artificial Intelligence</span>
+                <span class="edu-year">IBM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-label">Technical Skills</div>
+          <div class="skills-grid">
+            <span class="skill-tag">AWS EC2 / S3</span>
+            <span class="skill-tag">IAM / VPC</span>
+            <span class="skill-tag">AWS Lambda</span>
+            <span class="skill-tag">CloudWatch</span>
+            <span class="skill-tag">DynamoDB &amp; SNS</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Boto3</span>
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">Networking</span>
+            <span class="skill-tag">Cost Optimization</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title">Work Process</h2>
+          <div class="process-list">
+            <div class="process-step">
+              <span class="step-num">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+              </span>
+              <div>
+                <div class="step-title">Discover</div>
+                <div class="step-desc">Understanding infrastructure goals, workload patterns, and requirements.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="step-title">Architect</div>
+                <div class="step-desc">Designing secure VPCs, least-privilege IAM roles, and scalable cloud topologies.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <div>
+                <div class="step-title">Automate</div>
+                <div class="step-desc">Building Python, Boto3, and serverless Lambda workflows with CI/CD pipelines.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="step-title">Deploy</div>
+                <div class="step-desc">Shipping reliable workloads to EC2, S3, and API Gateway with Nginx &amp; GitHub Actions.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">05</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </span>
+              <div>
+                <div class="step-title">Monitor &amp; Optimize</div>
+                <div class="step-desc">Tracking CloudWatch metrics, tightening security, and optimizing cloud costs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="quote-card">
+          <div>
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <p class="quote-text">
+              Good cloud engineering is not just how it works, but how reliably and efficiently it scales.
+            </p>
+            <div class="signature">Manoj</div>
+          </div>
+
+          <div class="quote-footer">
+            <span>Let's build<br>resilient cloud<br>systems together.</span>
+            <span class="sparkle" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+              </svg>
+            </span>
+          </div>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 4. LET'S WORK TOGETHER -->
+    <section class="contact-section" id="contact">
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-heading">
+            <span>Let's Work<br>Together</span>
+            <span class="sparkle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+              </svg>
+            </span>
+          </h2>
+          <p class="contact-desc">
+            I'm actively looking for AWS Cloud &amp; DevOps opportunities and collaborations. Let's build reliable, cost-optimized cloud infrastructure.
+          </p>
+          <a href="mailto:pottamanoj123@gmail.com" class="cta-pill">
+            <span class="cta-circle" aria-hidden="true">→</span>
+            <span>Open to Cloud Roles</span>
+          </a>
+        </div>
+
+        <div class="contact-list">
+          <a href="mailto:pottamanoj123@gmail.com" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>
+              </svg>
+            </span>
+            <span>pottamanoj123@gmail.com</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/manoj-kumar-pottabathini" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </span>
+            <span>linkedin.com/in/manoj-kumar-pottabathini</span>
+          </a>
+
+          <a href="https://github.com/Manojkumarpottabathini" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+            </span>
+            <span>github.com/Manojkumarpottabathini</span>
+          </a>
+
+          <a href="tel:+916300043061" class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span>+91-6300043061</span>
+          </a>
+
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span>Hyderabad, India</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 120;
+      const FRAME_DIR = './a_smooth_video_39d2c5ec_1080p-jpg-frames';
+      const SMOOTH_SPEED = 10;
+      const PRELOAD_CONCURRENCY = 8;
+
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const frames = new Array(FRAME_COUNT);
+      const ready = new Uint8Array(FRAME_COUNT);
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastDrawnIndex = -1;
+      let rafId = 0;
+      let lastTime = 0;
+
+      const framePath = (index) => {
+        const num = String(index + 1).padStart(3, '0');
+        return `${FRAME_DIR}/ezgif-frame-${num}.jpg`;
+      };
+
+      const findNearestReady = (index) => {
+        if (ready[index]) return index;
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          if (index - offset >= 0 && ready[index - offset]) return index - offset;
+          if (index + offset < FRAME_COUNT && ready[index + offset]) return index + offset;
+        }
+        return -1;
+      };
+
+      const drawFrame = (index) => {
+        const img = frames[index];
+        if (!img || !img.naturalWidth || !width || !height) return;
+
+        const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+        const drawW = img.naturalWidth * scale;
+        const drawH = img.naturalHeight * scale;
+        const dx = (width - drawW) * 0.5;
+        const dy = (height - drawH) * 0.5;
+
+        ctx.drawImage(img, dx, dy, drawW, drawH);
+      };
+
+      const drawNearest = (desiredIndex) => {
+        const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, desiredIndex));
+        const resolved = findNearestReady(clamped);
+        if (resolved === -1 || resolved === lastDrawnIndex) return;
+        drawFrame(resolved);
+        lastDrawnIndex = resolved;
+      };
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        lastDrawnIndex = -1;
+        drawNearest(Math.round(currentProgress * (FRAME_COUNT - 1)));
+      };
+
+      const getScrollProgress = () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) return 0;
+        return Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      };
+
+      const tick = (now) => {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const diff = targetProgress - currentProgress;
+        if (prefersReducedMotion || Math.abs(diff) < 0.0001) {
+          currentProgress = targetProgress;
+          drawNearest(Math.round(currentProgress * (FRAME_COUNT - 1)));
+          rafId = 0;
+          lastTime = 0;
+          return;
+        }
+
+        const ease = 1 - Math.exp(-SMOOTH_SPEED * dt);
+        currentProgress += diff * ease;
+        drawNearest(Math.round(currentProgress * (FRAME_COUNT - 1)));
+
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const scheduleTick = () => {
+        if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const onScroll = () => {
+        targetProgress = getScrollProgress();
+        scheduleTick();
+      };
+
+      const buildPreloadOrder = () => {
+        const order = [];
+        const queued = new Uint8Array(FRAME_COUNT);
+        for (const stride of [16, 8, 4, 2, 1]) {
+          for (let i = 0; i < FRAME_COUNT; i += stride) {
+            if (!queued[i]) {
+              queued[i] = 1;
+              order.push(i);
+            }
+          }
+        }
+        return order;
+      };
+
+      const preloadFrames = () => {
+        const queue = buildPreloadOrder();
+        let cursor = 0;
+
+        const loadOne = (i, onDone) => {
+          const img = new Image();
+          img.decoding = 'async';
+          frames[i] = img;
+
+          const finish = () => {
+            ready[i] = 1;
+            const currentIndex = Math.round(currentProgress * (FRAME_COUNT - 1));
+            if (i === currentIndex || lastDrawnIndex === -1) {
+              lastDrawnIndex = -1;
+              drawNearest(currentIndex);
+            }
+            if (onDone) onDone();
+          };
+
+          img.onload = () => {
+            if (typeof img.decode === 'function') {
+              img.decode().then(finish, finish);
+            } else {
+              finish();
+            }
+          };
+
+          img.onerror = () => {
+            if (onDone) onDone();
+          };
+
+          img.src = framePath(i);
+        };
+
+        const pump = () => {
+          if (cursor >= queue.length) return;
+          const idx = queue[cursor++];
+          loadOne(idx, pump);
+        };
+
+        const first = queue[cursor++];
+        loadOne(first, () => {
+          for (let w = 0; w < PRELOAD_CONCURRENCY; w++) {
+            pump();
+          }
+        });
+      };
+
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      resize();
+      preloadFrames();
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('pageshow', onScroll, { passive: true });
+      window.addEventListener('load', onScroll, { passive: true });
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(onScroll).observe(document.body);
+      }
+    })();
+  </script>
+
+  <!-- Floating Apple Tahoe Liquid Glass Resume Button -->
+  <a
+    href="./Manoj_Kumar_Resume.pdf"
+    download="Manoj_Kumar_Resume.pdf"
+    id="liquid-resume-btn"
+    class="liquid-resume-btn"
+    aria-label="Download Resume"
+  >
+    <span class="lg-layer lg-lens" aria-hidden="true"></span>
+    <span class="lg-layer lg-overlay" aria-hidden="true"></span>
+    <span class="lg-layer lg-veil" aria-hidden="true"></span>
+    <span class="lg-layer lg-glow" aria-hidden="true"></span>
+    <span>Download Resume</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+  </a>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('liquid-resume-btn');
+      if (!btn) return;
+
+      const lens = btn.querySelector('.lg-lens');
+      const overlayEl = btn.querySelector('.lg-overlay');
+      const veilEl = btn.querySelector('.lg-veil');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isChromium =
+        /(Chrome|Chromium|Edg|SamsungBrowser)\/\d+/.test(navigator.userAgent) &&
+        !/Firefox\//.test(navigator.userAgent);
+
+      const sat = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+      const rubberBand = (offset, limit, coeff = 0.55) => {
+        if (limit <= 0) return 0;
+        const mag = Math.abs(offset);
+        return Math.sign(offset) * limit * (1 - 1 / (mag * coeff / limit + 1));
+      };
+
+      class Spring {
+        constructor(value, opts) {
+          this.value = value;
+          this.target = value;
+          this.velocity = 0;
+          this.configure(opts);
+        }
+        configure({ duration, bounce }) {
+          const omega = (2 * Math.PI) / duration;
+          this.stiffness = omega * omega;
+          this.damping =
+            bounce >= 0
+              ? (4 * Math.PI * (1 - bounce)) / duration
+              : (4 * Math.PI) / (duration * (1 + bounce));
+          return this;
+        }
+        get settled() {
+          return this.value === this.target && this.velocity === 0;
+        }
+        step(dt) {
+          if (this.settled || !(dt > 0)) return this;
+          const omega = Math.sqrt(this.stiffness);
+          const zeta = this.damping / (2 * omega);
+          const x0 = this.value - this.target;
+          const v0 = this.velocity;
+          let x, v;
+          if (zeta < 1) {
+            const wd = omega * Math.sqrt(1 - zeta * zeta);
+            const decay = Math.exp(-zeta * omega * dt);
+            const b = (v0 + zeta * omega * x0) / wd;
+            const c = Math.cos(wd * dt);
+            const s = Math.sin(wd * dt);
+            x = decay * (x0 * c + b * s);
+            v = decay * ((b * wd - zeta * omega * x0) * c - (x0 * wd + zeta * omega * b) * s);
+          } else {
+            const decay = Math.exp(-omega * dt);
+            const b = v0 + omega * x0;
+            x = decay * (x0 + b * dt);
+            v = decay * (b - omega * (x0 + b * dt));
+          }
+          const scale = Math.max(1, Math.abs(this.target), Math.abs(x0));
+          if (Math.abs(x) < 1e-4 * scale && Math.abs(v) < 1e-3 * scale) {
+            this.value = this.target;
+            this.velocity = 0;
+          } else {
+            this.value = this.target + x;
+            this.velocity = v;
+          }
+          return this;
+        }
+      }
+
+      const SPRINGS = {
+        press: { duration: 0.24, bounce: 0.2 },
+        release: { duration: 0.5, bounce: 0.42 },
+        glow: { duration: 0.42, bounce: 0 },
+        track: { duration: 0.18, bounce: 0 },
+      };
+
+      // Generate capsule SDF field + specular rim overlay for Liquid Glass
+      const buildLiquidGlass = () => {
+        const w = Math.round(btn.offsetWidth);
+        const h = Math.round(btn.offsetHeight);
+        if (w < 4 || h < 4) return;
+
+        const r = h / 2;
+        const bz = Math.min(32, h / 2);
+        const k = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+        const pad = 2;
+        const bw = w + pad * 2;
+        const bh = h + pad * 2;
+
+        const sdfCapsule = (px, py) => {
+          const halfStraight = Math.max(0, w / 2 - r);
+          const qx = Math.max(0, Math.abs(px) - halfStraight);
+          const dist = Math.hypot(qx, py);
+          const d = dist - r;
+          let nx = 0;
+          let ny = 0;
+          if (dist > 1e-5) {
+            nx = (qx > 0 ? Math.sign(px) * qx : 0) / dist;
+            ny = py / dist;
+          } else {
+            ny = py >= 0 ? 1 : -1;
+          }
+          return { d, nx, ny };
+        };
+
+        // Overlay specular rim
+        const omw = Math.round(bw * k);
+        const omh = Math.round(bh * k);
+        const oCanvas = document.createElement('canvas');
+        oCanvas.width = omw;
+        oCanvas.height = omh;
+        const octx = oCanvas.getContext('2d');
+        const oimg = octx.createImageData(omw, omh);
+        const COS_SPREAD = Math.cos(1.08);
+        const COS_DIFFUSE = Math.cos(1.08 * 0.65);
+        const COS_SIDE = Math.cos(0.98);
+
+        for (let j = 0; j < omh; j++) {
+          const py = (j + 0.5) / k - bh / 2;
+          for (let i = 0; i < omw; i++) {
+            const px = (i + 0.5) / k - bw / 2;
+            const { d, nx, ny } = sdfCapsule(px, py);
+            if (d > pad + 4) continue;
+            const o = (j * omw + i) * 4;
+            const coverage = sat(0.5 - d);
+            const directional = Math.pow(sat((Math.abs(ny) - COS_SPREAD) / (1 - COS_SPREAD)), 1.25);
+            const diffuseDir = Math.pow(sat((Math.abs(ny) - COS_DIFFUSE) / (1 - COS_DIFFUSE)), 1.25);
+            const stroke = sat(d + 0.9 + 0.5) * sat(0.5 - d);
+            let specular = directional * stroke;
+            specular = specular / (1 + 0.5 * (1 - specular));
+            const diffuse = diffuseDir * 0.18 * Math.pow(1 - sat(-d / 4.5), 2) * coverage;
+            const highlight = sat(specular * 0.82 + diffuse * 0.4);
+            const adj = d - 0.5;
+            const falloff = 1 - sat(-adj / 0.5);
+            const ramp = (falloff > 0 ? 1 : 0) * 0.25 + falloff * 0.75;
+            const outlineBand = ramp * sat(adj + 1) * sat(-adj + 0.5);
+            const wx = sat((nx - COS_SIDE) / (1 - COS_SIDE)) * outlineBand;
+            const wy = sat((-nx - COS_SIDE) / (1 - COS_SIDE)) * outlineBand;
+            const shade = (wx / (1 + 0.4 * (1 - wx)) + wy / (1 + 0.4 * (1 - wy))) * 0.6;
+            const alpha = highlight + shade * (1 - highlight);
+            if (alpha <= 0.002) continue;
+            const light = (0.82 * highlight) / Math.max(alpha, 1e-5);
+            oimg.data[o] = oimg.data[o + 1] = oimg.data[o + 2] = Math.round(255 * Math.min(1, light));
+            oimg.data[o + 3] = Math.round(255 * alpha);
+          }
+        }
+        octx.putImageData(oimg, 0, 0);
+        overlayEl.style.backgroundImage = `url(${oCanvas.toDataURL('image/png')})`;
+
+        if (isChromium) {
+          const mw = Math.round(w * k);
+          const mh = Math.round(h * k);
+          const fCanvas = document.createElement('canvas');
+          fCanvas.width = mw;
+          fCanvas.height = mh;
+          const fctx = fCanvas.getContext('2d');
+          const fimg = fctx.createImageData(mw, mh);
+          for (let j = 0; j < mh; j++) {
+            const py = (j + 0.5) / k - h / 2;
+            for (let i = 0; i < mw; i++) {
+              const px = (i + 0.5) / k - w / 2;
+              const { d, nx, ny } = sdfCapsule(px, py);
+              const o = (j * mw + i) * 4;
+              const coverage = sat(0.5 - d);
+              if (d < -(bz + 4)) {
+                fimg.data[o] = fimg.data[o + 1] = fimg.data[o + 2] = 128;
+                fimg.data[o + 3] = 255;
+                continue;
+              }
+              const depth = sat(-d / bz);
+              const edge = 1 - sat(Math.sqrt((2 - depth) * depth));
+              fimg.data[o] = Math.round(255 * (0.5 - nx * edge * 0.5));
+              fimg.data[o + 1] = Math.round(255 * (0.5 - ny * edge * 0.5));
+              fimg.data[o + 2] = 128;
+              fimg.data[o + 3] = Math.round(255 * coverage);
+            }
+          }
+          fctx.putImageData(fimg, 0, 0);
+          const fieldURL = fCanvas.toDataURL('image/png');
+
+          let svg = document.getElementById('lg-svg-host');
+          if (!svg) {
+            svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.id = 'lg-svg-host';
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.cssText = 'position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;';
+            document.body.appendChild(svg);
+          }
+
+          const toneValues = Array.from({ length: 33 }, (_, n) => {
+            const v = n / 32;
+            const tone = v + 0.15 * (1 - v) ** 3 - 0.2 * v ** 3;
+            const tinted = 0.38 * v + 0.2;
+            return Math.max(0, Math.min(1, 0.86 * tone + 0.14 * tinted)).toFixed(5);
+          }).join(' ');
+
+          svg.innerHTML = `<filter id="lg-resume-filter" color-interpolation-filters="sRGB">
+            <feImage href="${fieldURL}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="field"/>
+            <feDisplacementMap in="SourceGraphic" in2="field" scale="36" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+            <feComponentTransfer in="refracted" result="tone">
+              <feFuncR type="table" tableValues="${toneValues}"/>
+              <feFuncG type="table" tableValues="${toneValues}"/>
+              <feFuncB type="table" tableValues="${toneValues}"/>
+            </feComponentTransfer>
+            <feComposite in="tone" in2="field" operator="in"/>
+          </filter>`;
+
+          const backdrop = 'url(#lg-resume-filter) blur(1px)';
+          lens.style.backdropFilter = backdrop;
+          lens.style.webkitBackdropFilter = backdrop;
+          veilEl.style.backgroundColor = 'rgb(8 8 10 / 0.08)';
+        } else {
+          const fallback = 'blur(10px) saturate(1.2) brightness(0.92)';
+          lens.style.backdropFilter = fallback;
+          lens.style.webkitBackdropFilter = fallback;
+        }
+      };
+
+      buildLiquidGlass();
+      window.addEventListener('resize', buildLiquidGlass, { passive: true });
+
+      // Magnetic proximity + spring physics
+      const tx = new Spring(0, SPRINGS.track);
+      const ty = new Spring(0, SPRINGS.track);
+      const press = new Spring(0, SPRINGS.press);
+      const glow = new Spring(0, SPRINGS.glow);
+
+      let glowX = btn.offsetWidth / 2;
+      let glowY = btn.offsetHeight / 2;
+      let hovering = false;
+      let pressing = false;
+      let raf = 0;
+      let prevTime = 0;
+
+      const PROXIMITY_RADIUS = 140;
+
+      const frame = (now) => {
+        const dt = prevTime ? Math.min((now - prevTime) / 1000, 0.05) : 1 / 60;
+        prevTime = now;
+
+        tx.step(dt);
+        ty.step(dt);
+        press.step(dt);
+        glow.step(dt);
+
+        const w = btn.offsetWidth || 1;
+        const h = btn.offsetHeight || 1;
+        const grow = prefersReduced ? 0 : Math.min(0.14, 8 / Math.max(w, h)) * press.value;
+        const ex = prefersReduced ? 0 : Math.min(0.1, 0.5 * Math.abs(tx.value) / w);
+        const ey = prefersReduced ? 0 : Math.min(0.1, 0.5 * Math.abs(ty.value) / h);
+        const sx = ((1 + grow) * (1 + ex)) / Math.sqrt(1 + ey);
+        const sy = ((1 + grow) * (1 + ey)) / Math.sqrt(1 + ex);
+
+        btn.style.translate = prefersReduced ? '0px 0px' : `${tx.value.toFixed(2)}px ${ty.value.toFixed(2)}px`;
+        btn.style.scale = `${sx.toFixed(4)} ${sy.toFixed(4)}`;
+        btn.style.setProperty('--lg-glow', glow.value.toFixed(3));
+        btn.style.setProperty('--lg-glow-x', `${glowX.toFixed(1)}px`);
+        btn.style.setProperty('--lg-glow-y', `${glowY.toFixed(1)}px`);
+
+        if (![tx, ty, press, glow].every((s) => s.settled)) {
+          raf = requestAnimationFrame(frame);
+        } else {
+          raf = 0;
+          prevTime = 0;
+        }
+      };
+
+      const wake = () => {
+        if (!raf) raf = requestAnimationFrame(frame);
+      };
+
+      const getRestCenter = () => {
+        const rect = btn.getBoundingClientRect();
+        return {
+          cx: rect.left + rect.width / 2 - tx.value,
+          cy: rect.top + rect.height / 2 - ty.value,
+          rect,
+        };
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const { cx, cy, rect } = getRestCenter();
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < PROXIMITY_RADIUS || pressing || hovering) {
+          glowX = e.clientX - rect.left;
+          glowY = e.clientY - rect.top;
+          const pullStrength = hovering || pressing ? 0.35 : 0.25 * (1 - dist / PROXIMITY_RADIUS);
+          tx.configure(SPRINGS.track).target = rubberBand(dx * pullStrength, 14);
+          ty.configure(SPRINGS.track).target = rubberBand(dy * pullStrength, 14);
+          glow.configure(SPRINGS.glow).target = pressing ? 1 : hovering ? 0.75 : 0.45 * (1 - dist / PROXIMITY_RADIUS);
+          wake();
+        } else if (tx.target !== 0 || ty.target !== 0 || glow.target !== 0) {
+          tx.configure(SPRINGS.release).target = 0;
+          ty.configure(SPRINGS.release).target = 0;
+          glow.configure(SPRINGS.glow).target = 0;
+          wake();
+        }
+      }, { passive: true });
+
+      btn.addEventListener('pointerenter', () => {
+        hovering = true;
+        glow.configure(SPRINGS.glow).target = 0.75;
+        wake();
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        hovering = false;
+        if (!pressing) {
+          tx.configure(SPRINGS.release).target = 0;
+          ty.configure(SPRINGS.release).target = 0;
+          glow.configure(SPRINGS.glow).target = 0;
+          wake();
+        }
+      });
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        pressing = true;
+        press.configure(SPRINGS.press).target = 1;
+        glow.configure(SPRINGS.press).target = 1;
+        wake();
+      });
+
+      const releasePress = () => {
+        if (!pressing) return;
+        pressing = false;
+        press.configure(SPRINGS.release).target = 0;
+        if (!hovering) {
+          tx.configure(SPRINGS.release).target = 0;
+          ty.configure(SPRINGS.release).target = 0;
+          glow.configure(SPRINGS.glow).target = 0;
+        } else {
+          glow.configure(SPRINGS.glow).target = 0.75;
+        }
+        wake();
+      };
+
+      window.addEventListener('pointerup', releasePress);
+      window.addEventListener('pointercancel', releasePress);
+    })();
+  </script>
+</body>
+</html>

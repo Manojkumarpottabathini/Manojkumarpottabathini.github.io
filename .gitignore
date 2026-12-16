@@ -1,0 +1,5 @@
+# Ignore unused raw videos, alternate frames, and source photos
+*.mp4
+*.jpeg
+Neon Magenta Cyberpunk Portrait.png
+a_smooth_video_c66b49be-jpg-frames/
